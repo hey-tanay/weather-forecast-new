@@ -10,7 +10,7 @@ variable "bucket_name_prefix" {
   default     = "weather-forecast-site"
 
   validation {
-    condition     = can(regex("^[a-z0-9][a-z0-9-]{1, 30}[a-z0-9]$", var.bucket_name_prefix))
-    error_message = "Use a lowercase S3-compatible prefix with letters, numbers, and hyphens."
+    condition     = can(regex("^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$", var.bucket_name_prefix))
+    error_message = "Use a lowercase S3-compatible prefix with letters, numbers, and hyphens (3 to 32 characters)."
   }
 }
