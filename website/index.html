@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clean weather forecast dashboard powered by Open-Meteo.">
+  <title>SkyCast — Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">✦</span> skycast</a>
+      <span class="live-pill"><span></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR WEATHER, BEAUTIFULLY CLEAR</p>
+        <h1>Find your <em>forecast.</em></h1>
+        <p class="subhead">A little sunshine in your day. Search any city to see what's happening outside.</p>
+        <form id="search-form" class="search">
+          <span class="search-icon">⌕</span>
+          <input id="city-input" type="search" placeholder="Search a city — e.g. Pune" value="Pune" aria-label="City name" autocomplete="off">
+          <button type="submit">Search <span>↗</span></button>
+        </form>
+        <p id="status" class="status" role="status">Getting the latest forecast…</p>
+      </div>
+      <div class="sun-art" aria-hidden="true">
+        <div class="sun-glow"></div><div class="sun"></div>
+        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <span class="spark spark-one">✧</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section id="weather" class="weather-grid" aria-live="polite">
+      <article class="current card">
+        <div class="card-heading"><span>NOW IN <b id="place-label">PUNE</b></span><span class="current-dot">● CURRENT</span></div>
+        <div class="current-main">
+          <div><div id="temperature" class="temperature">--°</div><div id="condition" class="condition">Loading weather</div></div>
+          <div id="weather-icon" class="weather-icon">☀️</div>
+        </div>
+        <div class="current-meta">
+          <span>Feels like <b id="feels-like">--°</b></span>
+          <span>H&nbsp; <b id="high-low">--° / --°</b></span>
+        </div>
+      </article>
+      <article class="metrics card">
+        <div class="card-heading">WEATHER DETAILS <span class="muted">✧</span></div>
+        <div class="metric-list">
+          <div class="metric"><span class="metric-icon">💧</span><span>Humidity</span><b id="humidity">--%</b></div>
+          <div class="metric"><span class="metric-icon">💨</span><span>Wind speed</span><b id="wind">-- km/h</b></div>
+          <div class="metric"><span class="metric-icon">🌡️</span><span>Pressure</span><b id="pressure">-- hPa</b></div>
+          <div class="metric"><span class="metric-icon">☀️</span><span>UV index</span><b id="uv">--</b></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="forecast-section">
+      <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Next 5 days</h2></div><span class="forecast-note">A fresh look at the days ahead <span>↗</span></span></div>
+      <div id="forecast" class="forecast-grid">
+        <div class="forecast-card"><span>Loading</span><b>--°</b><small>--°</small></div>
+      </div>
+    </section>
+    <footer><span>✦ skycast</span><span>Weather data by Open-Meteo · Made for clear skies</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
